@@ -75,16 +75,13 @@ DEBUG=0 SECRET_KEY="change-me" ALLOWED_HOSTS="example.onrender.com" \
 В репозитории есть готовый `render.yaml`, но шаги те же:
 
 1. **New → Web Service**, подключить репозиторий, выбрать план *Free*.
-2. **Build Command:**
+2. **Build Command** (одна строка, без переносов — так его не поломает панель Render):
 
    ```bash
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-   export PATH="$HOME/.local/bin:$PATH"
-   uv sync --frozen
-   uv run python manage.py migrate
-   uv run python manage.py collectstatic --noinput
-   uv run python manage.py load_scenario
+   uv sync --frozen && uv run python manage.py migrate && uv run python manage.py collectstatic --noinput && uv run python manage.py load_scenario
    ```
+
+   (то же самое делает готовый скрипт `bash build.sh`)
 
 3. **Start Command:**
 
@@ -125,6 +122,7 @@ PostgreSQL.
 PycharmProjects/chat_bot/
 ├── .gitignore
 ├── README.md
+├── build.sh                    # build-скрипт для CI/Render
 ├── pyproject.toml                 # управляется uv (requirements.txt НЕ используется)
 ├── uv.lock
 ├── render.yaml                    # конфигурация деплоя на Render

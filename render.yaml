@@ -3,13 +3,7 @@ services:
     name: chat-bot-lecture
     runtime: python
     plan: free
-    buildCommand: |
-      curl -LsSf https://astral.sh/uv/install.sh | sh
-      export PATH="$HOME/.local/bin:$PATH"
-      uv sync --frozen
-      uv run python manage.py migrate
-      uv run python manage.py collectstatic --noinput
-      uv run python manage.py load_scenario
+    buildCommand: "uv sync --frozen && uv run python manage.py migrate && uv run python manage.py collectstatic --noinput && uv run python manage.py load_scenario"
     startCommand: uv run gunicorn config.wsgi:application --chdir .
     envVars:
       - key: PYTHON_VERSION
