@@ -40,6 +40,24 @@ uv run python manage.py create_admin      # суперпользователь a
 uv run python manage.py runserver         # http://127.0.0.1:8000/
 ```
 
+### Файл `.env` (для локальной разработки)
+
+В репозитории лежит шаблон `.env.example`. Скопируйте его и правьте под себя:
+
+```bash
+cp .env.example .env
+```
+
+Файл `.env` читается через `python-dotenv` в `config/settings.py` и **не перезаписывает**
+реальные переменные окружения (приоритет у ОС) — поэтому на Render, где переменные заданы
+в панели, ничего не ломается. Сам `.env` в `.gitignore` и в репозиторий не попадает.
+
+Альтернатива без `.env` — передавать переменные прямо в команду:
+
+```bash
+DEBUG=0 SECRET_KEY=secret uv run python manage.py runserver
+```
+
 Команда `load_scenario` безопасна для повторного запуска: записи обновляются, дубликаты
 не создаются. Секрет сценария лежит в `chatbot/management/commands/load_scenario.py`
 (тексты, кнопки, задержки, ссылки).
@@ -65,7 +83,7 @@ uv run python manage.py runserver         # http://127.0.0.1:8000/
 | `DIALOG_TIMEOUT_MS` | `180000` (3 мин) | Таймаут на один вопрос. По истечении диалог возвращается в начало. `0` — выключить |
 | `SURVEY_MIN_AGE` | `18` | Минимальный возраст для доступа к Google-форме |
 | `SECURE_COOKIES` | `1` при `DEBUG=0` | Secure-куки (только HTTPS). Поставьте `0`, если сервис открыт по http — иначе логин в админку отдаёт 403 |
-| `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_EMAIL` | `admin` / `admin` / `admin@example.com` | Данные суперпользователя для `create_admin` |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_EMAIL` | `admin` / `admin` / `admin@example.com` | Данные суперпользователя. Создаётся автоматически при старте приложения (`config/bootstrap.py`) |
 
 Пример локального запуска с прод-настройками:
 
@@ -128,6 +146,7 @@ PostgreSQL.
 
 ```
 PycharmProjects/chat_bot/
+├── .env.example             # шаблон локального .env (python-dotenv)
 ├── .gitignore
 ├── CREDITS.md                # источники и лицензии изображений
 ├── README.md
@@ -141,7 +160,8 @@ PycharmProjects/chat_bot/
 ├── config/                        # проект Django
 │   ├── __init__.py
 │   ├── asgi.py
-│   ├── settings.py                # настройки через переменные окружения
+│   ├── bootstrap.py               # автосоздание схемы, сценария и админа при старте
+│   ├── settings.py                # настройки через переменные окружения + .env
 │   ├── urls.py                    # /admin/ + подключение chatbot
 │   └── wsgi.py                    # точка входа для gunicorn
 └── chatbot/                       # приложение
@@ -149,7 +169,7 @@ PycharmProjects/chat_bot/
     ├── admin.py                   # Greeting, DialogStep (+inline DialogOption), DialogOption
     ├── apps.py
     ├── models.py                  # Greeting, DialogStep, DialogOption
-    ├── urls.py                    # /, /api/start/, /api/choose/
+    ├── urls.py                    # /, /api/start/, /api/choose/, /api/input/
     ├── views.py                   # index, api_start, api_choose (goto/back/restart/end/fallback)
     ├── management/
     │   └── commands/

@@ -1,16 +1,18 @@
 """
-ASGI config for config project.
+ASGI-вход (например, для uvicorn).
 
-It exposes the ASGI callable as a module-level variable named ``application``.
-
-For more information on this file, see
-https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/
+При старте гарантируется наличие схемы БД и суперпользователя
+из переменных ADMIN_USERNAME / ADMIN_PASSWORD (см. config/bootstrap.py).
 """
 
 import os
 
-from django.core.asgi import get_asgi_application
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
+from config.bootstrap import bootstrap  # noqa: E402
+
+bootstrap()
+
+from django.core.asgi import get_asgi_application  # noqa: E402
 
 application = get_asgi_application()

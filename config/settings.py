@@ -12,7 +12,14 @@ Configuration is environment-driven so the same code runs locally and on Render:
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Локальный файл .env (в .gitignore). На Render/в Docker переменные приходят
+# из окружения — load_dotenv ничего не перезаписывает (override=False),
+# поэтому реальные переменные окружения всегда имеют приоритет.
+load_dotenv(BASE_DIR / ".env")
 
 
 def env_flag(name: str, default: bool = False) -> bool:
