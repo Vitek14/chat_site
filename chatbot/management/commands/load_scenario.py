@@ -9,9 +9,14 @@ from django.db import transaction
 
 from chatbot.models import DialogOption, DialogStep, Greeting
 
-IMAGE_POOL = "https://placehold.co/640x360.png?text=Connection+Pool"
-IMAGE_DASHBOARD = "https://placehold.co/640x360.png?text=Data+Dashboard"
-IMAGE_QUERY = "https://placehold.co/640x360.png?text=SQL+Query"
+IMAGE_HERO = "/static/chatbot/img/hero.svg"
+IMAGE_COMPONENTS = "/static/chatbot/img/components.svg"
+IMAGE_POOL = "/static/chatbot/img/connection-pool.svg"
+IMAGE_TRANSACTIONS = "/static/chatbot/img/transactions.svg"
+IMAGE_WORKBENCH = "/static/chatbot/img/workbench.png"
+IMAGE_PHPMYADMIN = "/static/chatbot/img/phpmyadmin.png"
+IMAGE_DATAGRIP = "/static/chatbot/img/datagrip.png"
+IMAGE_MYSQL_CLI = "/static/chatbot/img/mysql-cli.png"
 
 GOOGLE_FORM_URL = (
     "https://docs.google.com/forms/d/e/1FAIpQLScKNr7JJg2ZO96yIqRCoIGQikfIyZIDD_2bjwQHUpiRyyB4-A"
@@ -48,7 +53,7 @@ GREETINGS = [
             "🏛️ <b>Уважаемый клиент!</b> Наш консультант по базам данных к вашим услугам. "
             "Присядьте, возьмите выписку — и начнём нашу лекцию. 📊"
         ),
-        "image_url": IMAGE_DASHBOARD,
+        "image_url": IMAGE_HERO,
         "is_active": True,
     },
 ]
@@ -68,7 +73,7 @@ STEPS = [
             "А транзакция — это одна атомарная «операция по списанию». 💸<br><br>"
             "Куда движемся? 👇"
         ),
-        "image_url": "",
+        "image_url": IMAGE_COMPONENTS,
         "delay_ms": 400,
         "is_final": False,
         "google_form_url": "",
@@ -95,7 +100,7 @@ STEPS = [
             f"<a href='{MYSQL_DOCS}' target='_blank' rel='noopener'>MySQL: Connecting to MySQL</a> · "
             f"<a href='{MARIADB_DOCS}' target='_blank' rel='noopener'>MariaDB: Connecting</a>"
         ),
-        "image_url": "",
+        "image_url": IMAGE_MYSQL_CLI,
         "delay_ms": 700,
         "is_final": False,
         "google_form_url": "",
@@ -122,7 +127,7 @@ STEPS = [
             "<br>Обратите внимание: <code>engine.begin()</code> сам открывает и закрывает "
             "транзакцию — кредит проходит либо целиком, либо никак. ⚖️"
         ),
-        "image_url": IMAGE_QUERY,
+        "image_url": IMAGE_DATAGRIP,
         "delay_ms": 900,
         "is_final": False,
         "google_form_url": "",
@@ -169,7 +174,7 @@ STEPS = [
             "<a href='{PHPMYADMIN_DOCS}' target='_blank' rel='noopener'>Документация phpMyAdmin</a> · "
             "<a href='{DATAGRIP_DOCS}' target='_blank' rel='noopener'>Документация DataGrip</a>"
         ),
-        "image_url": IMAGE_DASHBOARD,
+        "image_url": IMAGE_WORKBENCH,
         "delay_ms": 1000,
         "is_final": False,
         "google_form_url": "",
@@ -193,7 +198,7 @@ STEPS = [
             "</tbody></table>"
             "<br>Общий знаменатель: все они используют тот же драйвер и ту же строку подключения. 🧩"
         ),
-        "image_url": "",
+        "image_url": IMAGE_PHPMYADMIN,
         "delay_ms": 700,
         "is_final": False,
         "google_form_url": "",
@@ -239,7 +244,7 @@ STEPS = [
             "• <code>SELECT ... FOR UPDATE</code> — блокировка строки, чтобы два "
             "менеджера не провели одну и ту же операцию дважды. 🔒"
         ),
-        "image_url": "",
+        "image_url": IMAGE_TRANSACTIONS,
         "delay_ms": 700,
         "is_final": False,
         "google_form_url": "",

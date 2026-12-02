@@ -1,32 +1,33 @@
 {% extends "chatbot/base.html" %}
 {% load static %}
 
-{% block title %}Лекция: базы данных подключения и визуализация{% endblock %}
+{% block title %}Лекция: базы данных — подключение и визуализация{% endblock %}
 
 {% block content %}
-<div class="container page-wrapper py-2 py-md-3">
-  <div class="card shadow-sm border-0 chat-card">
-    <div class="card-header bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center">
-      <div>
-        <h5 class="mb-1">🏦 Лекция: подключение к БД и визуализация</h5>
-        <small class="text-muted">«Компоненты подключения к базам данных. Компоненты визуализации и управления»
-          (MySQL / MariaDB)</small>
+<div class="page-wrapper">
+  <div class="chat-card">
+    <header class="chat-header">
+      <div class="brand-mark" aria-hidden="true">🏦</div>
+      <div class="chat-title">
+        <h1 class="text-truncate"><span class="title-long">Лекция «Дата-банк»: подключение к БД и визуализация</span><span class="title-short">Лекция «Дата-банк»</span></h1>
+        <p class="subtitle text-truncate">Компоненты подключения · MySQL / MariaDB · средства визуализации и управления</p>
       </div>
-      <button id="restart-top" type="button" class="btn btn-sm btn-outline-secondary">🔄 Начать заново</button>
-    </div>
+      <div class="header-actions">
+        <button id="restart-top" type="button" class="btn btn-ghost">🔄 Начать заново</button>
+      </div>
+    </header>
 
-    <div id="chat" class="chat-body p-3" aria-live="polite"></div>
+    <div id="chat" class="chat-body" aria-live="polite" aria-label="История диалога"></div>
 
-    <div class="card-footer bg-white border-0">
+    <footer class="chat-footer">
       <div id="buttons" class="d-flex flex-wrap gap-2 justify-content-end"></div>
-      <div id="typing" class="typing d-none text-muted small mt-2">
-        <span></span><span></span><span></span> консультант печатает…
-      </div>
-    </div>
+      <p class="hint">Отвечайте кнопками — это интерактивная лекция, а не поисковик</p>
+    </footer>
   </div>
 
-  <p class="text-center text-muted small mt-2 mb-0 flex-shrink-0">
+  <p class="page-footer mb-0">
     Учебный проект · все ответы заранее подготовлены в базе данных · без внешних LLM
+    · <a href="/admin/" target="_blank" rel="noopener">админка</a>
   </p>
 </div>
 

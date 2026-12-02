@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-label="Схема транзакции: COMMIT и ROLLBACK">
+  <defs>
+    <filter id="s3" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0b2239" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="460" rx="24" fill="#f4f7fb"/>
+
+  <text x="600" y="56" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#0b2239" text-anchor="middle">Транзакция: либо всё, либо ничего</text>
+
+  <!-- общая цепочка -->
+  <g filter="url(#s3)">
+    <rect x="60" y="96" width="220" height="80" rx="16" fill="#0b2239"/>
+    <text x="170" y="146" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#f2d08a" text-anchor="middle">BEGIN</text>
+
+    <rect x="330" y="96" width="300" height="80" rx="16" fill="#ffffff" stroke="#c9d6e6" stroke-width="2"/>
+    <text x="480" y="136" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#0b2239" text-anchor="middle">UPDATE accounts</text>
+    <text x="480" y="160" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#5a6b7d" text-anchor="middle">balance = balance − 100</text>
+
+    <rect x="680" y="96" width="220" height="80" rx="16" fill="#ffffff" stroke="#c9d6e6" stroke-width="2"/>
+    <text x="790" y="146" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#0b2239" text-anchor="middle">INSERT transfer_log</text>
+  </g>
+
+  <g stroke="#8a99ab" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M282 136 L 326 136"/>
+    <path d="M632 136 L 676 136"/>
+  </g>
+
+  <!-- ветка COMMIT -->
+  <g filter="url(#s3)">
+    <rect x="380" y="252" width="220" height="86" rx="18" fill="#1f9d55"/>
+    <text x="490" y="290" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">COMMIT</text>
+    <text x="490" y="318" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#d7f5e4" text-anchor="middle">кредит зачислен ✓</text>
+  </g>
+  <g filter="url(#s3)">
+    <rect x="660" y="252" width="220" height="86" rx="18" fill="#c0392b"/>
+    <text x="770" y="290" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">ROLLBACK</text>
+    <text x="770" y="318" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#fbd9d5" text-anchor="middle">откат, как будто не было ✗</text>
+  </g>
+
+  <g stroke="#1f9d55" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M790 180 C 790 215, 620 220, 520 248"/>
+  </g>
+  <g stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="9 7">
+    <path d="M790 180 C 790 225, 775 225, 775 248"/>
+  </g>
+
+  <text x="600" y="404" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#41576b" text-anchor="middle">Ошибка на любом шаге откатывает всю операцию — «полуперевода» в базе не бывает</text>
+</svg>

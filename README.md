@@ -20,7 +20,7 @@
 | Кнопки «Назад» (стек навигации в сессии) и «Начать заново» | `request.session['history']` |
 | «Else»-ветка: неверный выбор → `fallback_step` или общее сообщение | `DialogStep.fallback_step`, `views.api_choose` |
 | Искусственная задержка ответа (анимация «печатает…») | `DialogStep.delay_ms` + фронтенд |
-| Картинки внутри сообщений | `DialogStep.image_url` |
+| Картинки внутри сообщений | `DialogStep.image_url` (URL или путь `/static/chatbot/img/...`) |
 | Эмодзи и внешние ссылки на документацию | текст шагов (HTML) |
 | Финальный шаг с кнопкой Google-формы | `is_final`, `google_form_url` |
 | CSRF-защита всех POST-запросов | `X-CSRFToken` + `{% csrf_token %}` |
@@ -121,6 +121,7 @@ PostgreSQL.
 ```
 PycharmProjects/chat_bot/
 ├── .gitignore
+├── CREDITS.md                # источники и лицензии изображений
 ├── README.md
 ├── build.sh                    # build-скрипт для CI/Render
 ├── pyproject.toml                 # управляется uv (requirements.txt НЕ используется)
@@ -147,10 +148,21 @@ PycharmProjects/chat_bot/
     │       └── load_scenario.py   # идемпотентная загрузка демо-сценария (~10 шагов)
     ├── migrations/
     │   ├── __init__.py
-    │   └── 0001_initial.py
-    ├── static/chatbot/chat.js     # фронтенд: fetch, «печатает…», кнопки, автоскролл
+    │   ├── 0001_initial.py
+    │   └── 0002_alter_image_url.py
+    ├── static/chatbot/
+    │   ├── chat.js             # фронтенд: fetch, «печатает…», кнопки, автоскролл
+    │   └── img/                # картинки: 4 SVG-схемы + 4 скриншота (см. CREDITS.md)
+    │       ├── components.svg
+    │       ├── connection-pool.svg
+    │       ├── datagrip.png
+    │       ├── hero.svg
+    │       ├── mysql-cli.png
+    │       ├── phpmyadmin.png
+    │       ├── transactions.svg
+    │       └── workbench.png
     └── templates/chatbot/
-        ├── base.html              # Bootstrap 5 (CDN), стили чата
+        ├── base.html              # Bootstrap 5 (CDN) + стили чата
         └── chat.html              # страница чата
 ```
 

@@ -9,7 +9,12 @@ class Greeting(models.Model):
         "Текст приветствия",
         help_text="Может содержать HTML, эмодзи и ссылки.",
     )
-    image_url = models.URLField("URL изображения", blank=True)
+    image_url = models.CharField(
+        "URL изображения",
+        max_length=500,
+        blank=True,
+        help_text="Абсолютный URL или путь вида /static/chatbot/img/hero.svg",
+    )
     is_active = models.BooleanField("Активно", default=True)
 
     class Meta:
@@ -29,7 +34,12 @@ class DialogStep(models.Model):
         "Текст бота",
         help_text="Может содержать HTML, эмодзи, ссылки и <img>.",
     )
-    image_url = models.URLField("URL изображения", blank=True)
+    image_url = models.CharField(
+        "URL изображения",
+        max_length=500,
+        blank=True,
+        help_text="Абсолютный URL или путь вида /static/chatbot/img/hero.svg",
+    )
     delay_ms = models.PositiveIntegerField("Задержка ответа, мс", default=0)
     is_final = models.BooleanField("Финальный шаг", default=False)
     google_form_url = models.URLField("Ссылка на Google-форму", blank=True)
