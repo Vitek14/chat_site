@@ -228,7 +228,7 @@ STEPS = [
         "google_form_url": "",
         "fallback_step": "clarify",
         "options": [
-            {"label": "➡️ Далее: финальный чек", "action": "goto", "target": "final"},
+            {"label": "➡️ Далее: анкета", "action": "goto", "target": "age_question"},
             {"label": "⬅️ Назад", "action": "back"},
         ],
     },
@@ -251,8 +251,58 @@ STEPS = [
         "fallback_step": "clarify",
         "options": [
             {"label": "🧠 Ещё подробнее", "action": "goto", "target": "details_transactions"},
-            {"label": "➡️ Далее: финальный чек", "action": "goto", "target": "final"},
+            {"label": "➡️ Далее: анкета", "action": "goto", "target": "age_question"},
             {"label": "⬅️ Назад", "action": "back"},
+        ],
+    },
+    {
+        "code": "age_question",
+        "bot_text": (
+            "🪪 <b>Прежде чем выдать анкету, уточним данные клиента.</b><br><br>"
+            "Как в любом отделении банка, мы обязаны уточнить возраст: "
+            "анкета обратной связи доступна только совершеннолетним клиентам. "
+            "Введите возраст в поле ниже — и мы продолжим. 🧾"
+        ),
+        "image_url": "",
+        "delay_ms": 600,
+        "is_final": False,
+        "google_form_url": "",
+        "fallback_step": "clarify",
+        "timeout_ms": 120000,
+        "input_kind": "number",
+        "input_label": "Сколько вам лет?",
+        "input_var": "age",
+        "input_min": 1,
+        "input_max": 120,
+        "input_error": "Проверьте возраст: нужно целое число от 1 до 120.",
+        "input_next_step": "age_blocked",
+        "condition_variable": "age",
+        "condition_operator": "gte",
+        "condition_value": "18",
+        "condition_target": "final",
+        "options": [
+            {"label": "⬅️ Назад", "action": "back"},
+        ],
+    },
+    {
+        "code": "age_blocked",
+        "bot_text": (
+            "🚫 <b>Анкета недоступна.</b><br><br>"
+            "Наша анкета обратной связи доступна только клиентам <b>18 лет и старше</b> — "
+            "так требует политика обработки персональных данных. "
+            "Сам материал лекции вы при этом прошли полностью — баллы за знания начисляются в любом случае. 🎓<br><br>"
+            "Если вам уже исполнилось 18, но возраст был введён неверно — "
+            "вернитесь назад и укажите его ещё раз."
+        ),
+        "image_url": "",
+        "delay_ms": 700,
+        "is_final": False,
+        "google_form_url": "",
+        "fallback_step": "clarify",
+        "options": [
+            {"label": "🧮 Изменить возраст", "action": "goto", "target": "age_question"},
+            {"label": "🏠 В начало лекции", "action": "goto", "target": "intro"},
+            {"label": "🔄 Начать заново", "action": "restart"},
         ],
     },
     {
@@ -326,15 +376,30 @@ class Command(BaseCommand):
                     "google_form_url": data["google_form_url"],
                     "is_start": data.get("is_start", False),
                     "fallback_step": None,
+                    "timeout_ms": data.get("timeout_ms", 0),
+                    "input_kind": data.get("input_kind", ""),
+                    "input_label": data.get("input_label", ""),
+                    "input_var": data.get("input_var", ""),
+                    "input_min": data.get("input_min"),
+                    "input_max": data.get("input_max"),
+                    "input_error": data.get("input_error", ""),
+                    "input_next_step": None,
+                    "condition_variable": data.get("condition_variable", ""),
+                    "condition_operator": data.get("condition_operator", ""),
+                    "condition_value": data.get("condition_value", ""),
+                    "condition_target": None,
                 },
             )
             steps[code] = step
 
         for data in STEPS:
             step = steps[data["code"]]
-            fallback_code = data.get("fallback_step")
-            step.fallback_step = steps.get(fallback_code) if fallback_code else None
-            step.save(update_fields=["fallback_step"])
+            step.fallback_step = steps.get(data.get("fallback_step") or "")
+            step.input_next_step = steps.get(data.get("input_next_step") or "")
+            step.condition_target = steps.get(data.get("condition_target") or "")
+            step.save(
+                update_fields=["fallback_step", "input_next_step", "condition_target"]
+            )
 
         option_count = 0
         for data in STEPS:

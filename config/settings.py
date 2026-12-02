@@ -102,7 +102,14 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
-    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
+    "staticfiles": {
+        # В проде — с хешем в имени файла, чтобы браузер никогда не брал старый JS/CSS.
+        "BACKEND": (
+            "whitenoise.storage.CompressedStaticFilesStorage"
+            if DEBUG
+            else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        )
+    },
 }
 
 # Security (active when DEBUG is off)
@@ -118,6 +125,15 @@ SECURE_COOKIES = env_flag("SECURE_COOKIES", default=not DEBUG)
 if SECURE_COOKIES:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+
+# --- Диалог -------------------------------------------------------------------
+
+# Таймаут на один вопрос (мс). Если пользователь не ответил за это время —
+# диалог возвращается в начало. 0 — таймаут выключен.
+DIALOG_TIMEOUT_MS = int(os.environ.get("DIALOG_TIMEOUT_MS", "180000"))
+
+# Минимальный возраст для доступа к анкете (Google Форма).
+SURVEY_MIN_AGE = int(os.environ.get("SURVEY_MIN_AGE", "18"))
 
 # Internationalization
 

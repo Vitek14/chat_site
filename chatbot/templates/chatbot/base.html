@@ -277,6 +277,73 @@
       font-size: .76rem; color: var(--muted); text-align: right;
     }
 
+    /* ---------- Поле ввода ответа ---------- */
+    #input-area:empty { display: none; }
+    .input-row {
+      display: flex; flex-wrap: wrap; gap: .5rem; align-items: center;
+      margin-bottom: .7rem;
+      padding: .7rem .8rem;
+      background: #f7f9fc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .input-label {
+      width: 100%;
+      font-size: .84rem; font-weight: 600; color: var(--ink);
+      margin-bottom: .1rem;
+    }
+    .input-row .form-control {
+      flex: 1 1 180px;
+      border-radius: 10px;
+      border: 1px solid #cfdcea;
+      padding: .5rem .7rem;
+      font-size: .92rem;
+    }
+    .input-row .form-control:focus {
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 3px rgba(18, 137, 124, .15);
+    }
+    .btn-accent {
+      color: #fff;
+      background: linear-gradient(135deg, var(--teal-600), #0d6f66);
+      border-color: transparent;
+    }
+    .btn-accent:hover:not(:disabled) {
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy-700), var(--teal-600));
+    }
+    .input-error {
+      width: 100%;
+      font-size: .8rem; color: #b3392b;
+      background: #fdf0ee;
+      border: 1px solid #f2cfc9;
+      border-radius: 8px;
+      padding: .4rem .6rem;
+    }
+
+    /* ---------- Таймер ответа ---------- */
+    #timer {
+      font-size: .78rem;
+      color: var(--muted);
+      text-align: right;
+      margin-top: .45rem;
+    }
+    #timer.timer-urgent { color: #b3392b; font-weight: 600; }
+
+    /* ---------- Служебное уведомление ---------- */
+    .notice {
+      margin: .2rem 0 1rem;
+      text-align: center;
+      font-size: .8rem;
+      color: #6b4a12;
+      background: #fdf6e7;
+      border: 1px solid #f0dfb5;
+      border-radius: 999px;
+      padding: .4rem .9rem;
+      width: fit-content;
+      margin-inline: auto;
+    }
+
     .page-footer {
       width: min(980px, 100%);
       text-align: center;
