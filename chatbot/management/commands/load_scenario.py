@@ -115,7 +115,7 @@ STEPS = [
         "code": "example",
         "bot_text": (
             "💻 <b>Пример: как выглядит «операция по списанию» в коде.</b><br><br>"
-            "<pre class='bg-light p-2 rounded'>from sqlalchemy import create_engine, text\n\n"
+            "<pre>from sqlalchemy import create_engine, text\n\n"
             "engine = create_engine(\n"
             "    &quot;mysql+pymysql://app:secret@127.0.0.1:3306/bank&quot;,\n"
             "    pool_size=5, max_overflow=10,\n)\n\n"
