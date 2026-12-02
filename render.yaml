@@ -3,8 +3,8 @@ services:
     name: chat-bot-lecture
     runtime: python
     plan: free
-    buildCommand: "uv sync --frozen && uv run python manage.py migrate && uv run python manage.py collectstatic --noinput && uv run python manage.py load_scenario"
-    startCommand: uv run gunicorn config.wsgi:application --chdir .
+    buildCommand: "uv sync --frozen && uv run python manage.py migrate && uv run python manage.py collectstatic --noinput && uv run python manage.py load_scenario && uv run python manage.py create_admin"
+    startCommand: "uv run python manage.py migrate && uv run python manage.py load_scenario && uv run python manage.py create_admin && uv run gunicorn config.wsgi:application --chdir ."
     envVars:
       - key: PYTHON_VERSION
         value: "3.13"

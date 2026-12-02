@@ -59,6 +59,7 @@ uv run python manage.py runserver         # http://127.0.0.1:8000/
 | `ALLOWED_HOSTS` | `localhost,127.0.0.1,[::1],testserver` | Список хостов через запятую |
 | `CSRF_TRUSTED_ORIGINS` | пусто | Дополнительные доверенные origin'ы (через запятую) |
 | `DB_PATH` | `db.sqlite3` в корне | Путь к файлу SQLite |
+| `SECURE_COOKIES` | `1` при `DEBUG=0` | Secure-куки (только HTTPS). Поставьте `0`, если сервис открыт по http — иначе логин в админку отдаёт 403 |
 | `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_EMAIL` | `admin` / `admin` / `admin@example.com` | Данные суперпользователя для `create_admin` |
 
 Пример локального запуска с прод-настройками:
@@ -78,7 +79,7 @@ DEBUG=0 SECRET_KEY="change-me" ALLOWED_HOSTS="example.onrender.com" \
 2. **Build Command** (одна строка, без переносов — так его не поломает панель Render):
 
    ```bash
-   uv sync --frozen && uv run python manage.py migrate && uv run python manage.py collectstatic --noinput && uv run python manage.py load_scenario
+   uv sync --frozen && uv run python manage.py migrate && uv run python manage.py collectstatic --noinput && uv run python manage.py load_scenario && uv run python manage.py create_admin
    ```
 
    (то же самое делает готовый скрипт `bash build.sh`)
@@ -86,8 +87,11 @@ DEBUG=0 SECRET_KEY="change-me" ALLOWED_HOSTS="example.onrender.com" \
 3. **Start Command:**
 
    ```bash
-   uv run gunicorn config.wsgi:application --chdir .
+   uv run python manage.py migrate && uv run python manage.py load_scenario && uv run python manage.py create_admin && uv run gunicorn config.wsgi:application --chdir .
    ```
+
+   > `migrate` + `load_scenario` + `create_admin` в стартовой команде нужны потому, что SQLite на
+   > Render может быть пересоздан при рестарте контейнера — схема, сценарий и админ восстановятся сами.
 
 4. **Environment Variables:**
 
@@ -95,15 +99,14 @@ DEBUG=0 SECRET_KEY="change-me" ALLOWED_HOSTS="example.onrender.com" \
    SECRET_KEY=<случайная строка>
    DEBUG=0
    ALLOWED_HOSTS=*
+   ADMIN_USERNAME=admin
+   ADMIN_PASSWORD=<длинный пароль>
    ```
 
    (опционально `CSRF_TRUSTED_ORIGINS=https://your-app.onrender.com`)
 
-5. После деплоя выполните в Render Shell:
-
-   ```bash
-   uv run python manage.py create_admin   # создать админа
-   ```
+5. Админка: <https://your-app.onrender.com/admin/> — логин `ADMIN_USERNAME`, пароль `ADMIN_PASSWORD`.
+   Пользователь создаётся автоматически на каждой сборке и при каждом старте.
 
 ### ⚠️ SQLite на Render
 

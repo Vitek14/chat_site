@@ -109,10 +109,15 @@ STORAGES = {
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = "DENY"
+
+# Secure-куки (только для HTTPS). На Render работает из коробки, но если сервис
+# открыт по http — выставьте SECURE_COOKIES=0, иначе не пройдёт логин в админку.
+SECURE_COOKIES = env_flag("SECURE_COOKIES", default=not DEBUG)
+if SECURE_COOKIES:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 # Internationalization
 
